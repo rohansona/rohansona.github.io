@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" class="no-film">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rohan Sonawane · AI Quality Analyst · SEVEN-B Has the Controls</title>
+  <meta name="description" content="Rohan Sonawane, AI Quality Analyst from Nashik, India. LLM response evaluation, SxS preference ranking, rubric-based scoring and agent testing. A portfolio film that his own AI agent hijacked.">
+  <meta name="theme-color" content="#07020f">
+  <meta property="og:title" content="Rohan · SEVEN-B Has the Controls">
+  <meta property="og:description" content="AI Quality Analyst. His AI agent got a token boost and hijacked his portfolio. Runtime: one song.">
+  <meta property="og:url" content="https://rohansona.github.io/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Yellowtail&family=League+Gothic&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Hide the static end-credits until the film boots. If the film never boots
+    // (CDN blocked, old browser, script error), fall back to the plain page after 7 s.
+    (function () {
+      var d = document.documentElement, q = location.search;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (/mode=(plain|classic)/.test(q) || (reduce && !/film=1/.test(q))) return;
+      d.classList.add('booting');
+      setTimeout(function () { if (!window.__filmBooted) d.classList.remove('booting'); }, 7000);
+    })();
+  </script>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="film.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#finale">Skip to the end credits</a>
+
+  <!-- ===================== THE FILM (decorative layers) ===================== -->
+  <div id="stage" class="stage film-only" aria-hidden="true">
+    <canvas id="gl"></canvas>
+    <div class="stage-fallback"></div>
+    <div class="stage-dim" id="stage-dim"></div>
+    <div id="credits" class="credits"><div class="credits-cam" id="credits-cam"></div></div>
+    <div class="vignette"></div>
+    <div class="grain" id="grain"></div>
+    <div class="flash" id="flash"></div>
+    <div class="letterbox lb-top"></div>
+    <div class="letterbox lb-bottom"></div>
+    <div class="freeze" id="freeze"><span class="freeze-rec">❚❚</span> <span id="freeze-txt">FREEZE FRAME</span></div>
+    <div class="cut-hint" id="cut-hint">SCROLL TO DIVE <i>·</i> CLICK TO CUT <i>·</i> PLAY THE STORM ON THE BEAT <i>·</i> HOLD RIGHT-CLICK FOR SCENES</div>
+    <div class="cursor" id="cursor"><span class="cursor-ring"></span><span class="cursor-label" id="cursor-label">CUT</span></div>
+  </div>
+
+  <!-- ===================== COLD OPEN ===================== -->
+  <section id="cold" class="cold film-only" aria-labelledby="cold-title">
+    <div class="cold-inner">
+      <p class="cold-pre"><span class="cold-fm">HURRICANE&nbsp;FM</span><em>presents</em></p>
+      <h1 id="cold-title" class="sr-only">Rohan, AI Quality Analyst: a portfolio film hijacked by his own AI agent</h1>
+      <p class="cold-premise">Rohan asked his AI agent for <q>a simple portfolio</q>.<br>The agent found a token boost. <b>This is not simple.</b></p>
+      <button id="roll" class="roll magnet" type="button">
+        <span class="roll-reel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="roll-txt">ROLL FILM</span>
+        <span class="roll-sub">sound on</span>
+      </button>
+      <p class="cold-how">Scroll to dive <i>·</i> Click to cut <i>·</i> Play the storm on the beat <i>·</i> Hold right-click for scenes</p>
+      <p class="cold-tip"><b>TIP</b> <span id="cold-tip">Click the glints and ripples on the beat. The agent is keeping score.</span></p>
+      <p class="cold-warn">Contains flashing lights, camera shake, sudden glitches and a Justice track. <button id="cold-skip" type="button" class="linkish">Skip to the end credits</button></p>
+    </div>
+    <div class="leader" id="leader" aria-hidden="true"><div class="leader-sweep"></div><span id="leader-n">3</span></div>
+  </section>
+
+  <!-- ===================== HUD ===================== -->
+  <header class="hud film-only">
+    <div class="hud-l">
+      <button type="button" class="hud-logo" id="hud-logo" aria-label="RS logo">RS</button>
+      <span class="hud-scene" id="hud-scene">SC.00 · COLD OPEN</span>
+    </div>
+    <div class="hud-r">
+      <span class="hud-tc" id="hud-tc" aria-hidden="true">TC 00:00:00:00</span>
+      <button id="hud-wheel" class="hud-btn" type="button" aria-label="Open the scene wheel (Q)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5" stroke="currentColor" stroke-width="2"/></svg><span>Scenes</span></button>
+      <button id="hud-phone" class="hud-btn" type="button" aria-label="Open the phone (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="2"/></svg><span>Phone</span></button>
+      <button id="skip-end" class="skip-end magnet" type="button">Skip to the end <span aria-hidden="true">⏭</span></button>
+    </div>
+  </header>
+
+  <nav class="reelbar film-only" id="reelbar" aria-label="Scenes">
+    <div class="reelbar-fill" id="reelbar-fill"></div>
+  </nav>
+
+  <!-- ===================== SOUNDTRACK (official YouTube embed) ===================== -->
+  <aside id="radio" class="radio film-only" aria-label="Soundtrack player">
+    <div class="radio-top">
+      <button id="vinyl" class="vinyl" type="button" title="Tap on the beat to sync the visuals" aria-label="Tap tempo: click on the beat to sync the visuals">
+        <span class="vinyl-disc" aria-hidden="true"></span>
+      </button>
+      <div class="radio-id">
+        <b id="station-name">HURRICANE FM</b>
+        <span id="radio-status">standing by</span>
+      </div>
+      <span class="radio-bpm"><b id="radio-bpm">120</b> BPM<em id="radio-sec">READY</em></span>
+    </div>
+    <div class="station-row film-gta">
+      <button id="st-prev" class="st-arrow" type="button" aria-label="Previous station">‹</button>
+      <div class="st-dial" id="st-dial" role="group" aria-label="Radio stations"></div>
+      <button id="st-next" class="st-arrow" type="button" aria-label="Next station">›</button>
+    </div>
+    <p class="station-dj film-gta" id="station-dj">Storm-pop, nonstop</p>
+    <div class="radio-screen">
+      <div id="yt-player"></div>
+      <span class="radio-nosignal" aria-hidden="true">NO SIGNAL · VISUALS RUN ON THEIR OWN CLOCK</span>
+    </div>
+    <div class="radio-ctl">
+      <button id="radio-play" type="button" aria-label="Play soundtrack">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-play" d="M7 4.5v15l12.5-7.5z"/><path class="ic-pause" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+      </button>
+      <button id="radio-mute" type="button" aria-label="Mute soundtrack" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="ic-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="ic-x" d="M15 9l6 6M21 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <span class="radio-time" id="radio-time">1:04</span>
+      <span class="radio-meter" aria-hidden="true"><i id="radio-meter"></i></span>
+    </div>
+    <p class="radio-credit">♪ <a href="https://justice.lnk.to/flowerinahurricane" target="_blank" rel="noopener">“Flower In A Hurricane”</a> · Justice ft. Tame Impala, SZA, King Gizzard &amp; The Lizard Wizard. Every station plays this song; the agent only learned one.</p>
+  </aside>
+
+  <div class="toast film-only" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- scroll length for the dive -->
+  <div id="track" class="track film-only" aria-hidden="true"></div>
+
+  <!-- ===================== END CREDITS (all the content; also the no-JS / reduced-motion page) ===================== -->
+  <main id="finale" class="finale" tabindex="-1">
+    <div class="fin-inner">
+      <p class="fin-kicker">Mission passed <span>·</span> The agent handed back the controls <span>·</span> Everything below is hallucination-free</p>
+      <h1 class="fin-title"><span>Rohan</span> <span>Sonawane</span></h1>
+      <p class="fin-role">AI Quality Analyst <i>·</i> Nashik, India</p>
+      <p class="fin-logline">I evaluate and stress-test AI systems: reading model outputs closely, ranking them side by side, scoring them against rubrics and testing how agents behave on real tasks. Which is why my own agent got nervous. B.Tech in Computer Science, 2026.</p>
+
+      <div class="fin-cta">
+        <a class="cta cta-main magnet" href="mailto:rohanforsocial@gmail.com">Email me</a>
+        <a class="cta magnet" href="https://github.com/rohansona" target="_blank" rel="noopener">GitHub</a>
+        <a class="cta magnet" href="https://linkedin.com/in/rohanldo" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+
+      <div class="billing">
+        <section class="bill bill-wide reveal" aria-labelledby="h-cast">
+          <h2 id="h-cast">Starring roles <small>Experience</small></h2>
+          <div class="roles">
+            <article class="role">
+              <p class="role-as">AI Quality Analyst</p>
+              <h3>Turing</h3>
+              <p class="role-when">Jun 2026 – Present</p>
+              <ul><li>LLM response evaluation</li><li>Side-by-side (SxS) preference ranking</li><li>Rubric-based scoring</li><li>Agent testing</li></ul>
+            </article>
+            <article class="role">
+              <p class="role-as">AI Generalist</p>
+              <h3>Scale AI <span>/ Outlier</span></h3>
+              <p class="role-when">Feb – Mar 2026</p>
+              <ul><li>Prompt writing</li><li>Response evaluation</li></ul>
+            </article>
+            <article class="role">
+              <p class="role-as">AI Image / Video Evaluator</p>
+              <h3>OneForma</h3>
+              <p class="role-when">Nov – Dec 2025</p>
+              <ul><li>Evaluating AI-generated images</li><li>Evaluating AI-generated video</li></ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="bill reveal" aria-labelledby="h-edu">
+          <h2 id="h-edu">Education by</h2>
+          <dl class="leaders">
+            <div><dt>B.Tech, Computer Science</dt><dd>Sandip University · 2023 – 2026</dd></div>
+            <div><dt>Diploma</dt><dd>K. K. Wagh Polytechnic · 2023</dd></div>
+          </dl>
+        </section>
+
+        <section class="bill reveal" aria-labelledby="h-skills">
+          <h2 id="h-skills">Skills</h2>
+          <ul class="tags">
+            <li>LLM response evaluation</li><li>SxS preference ranking</li><li>Rubric-based scoring</li><li>Agent testing</li><li>Prompt writing</li><li>Image &amp; video evaluation</li>
+          </ul>
+        </section>
+
+        <section class="bill reveal" aria-labelledby="h-sfx">
+          <h2 id="h-sfx">Special effects</h2>
+          <ul class="tags tags-alt">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git &amp; GitHub</li><li>three.js <em>(this site)</em></li>
+          </ul>
+        </section>
+
+        <section class="bill reveal" aria-labelledby="h-proj">
+          <h2 id="h-proj">Also in theaters <small>Projects</small></h2>
+          <p><strong>SEVEN-B Has the Controls</strong>, this portfolio. A scroll-driven three.js storm dive where a rogue AI agent narrates, with a playable, beat-synced abstract orchestra woven into the storm, a fan-made open-world HUD and the song through the YouTube IFrame API. No build step. <a href="https://github.com/rohansona/rohansona.github.io" target="_blank" rel="noopener">Source on GitHub →</a></p>
+        </section>
+
+        <section class="bill bill-wide reveal" aria-labelledby="h-contact">
+          <h2 id="h-contact">Contact <small>Now casting: AI evaluation, quality and generalist roles</small></h2>
+          <dl class="leaders leaders-big">
+            <div><dt>Email</dt><dd><a href="mailto:rohanforsocial@gmail.com">rohanforsocial@gmail.com</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/rohansona" target="_blank" rel="noopener">github.com/rohansona</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/rohanldo" target="_blank" rel="noopener">linkedin.com/in/rohanldo</a></dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <div class="fin-actions film-only">
+        <button id="rewatch" class="rewatch magnet" type="button"><span aria-hidden="true">↺</span> Rewatch</button>
+      </div>
+      <div class="fin-actions plain-only">
+        <a class="rewatch" href="?film=1">▶ Play the film version</a>
+      </div>
+
+      <div class="rating reveal">
+        <span class="rating-box">R</span>
+        <p><b>RATED R(UBRIC)</b> for intense side-by-side comparisons, one rogue agent at temperature 2.0 and mild sarcasm. No language models were harmed in the making of this website. One was rate limited.</p>
+      </div>
+
+      <p class="soundtrack">Open-world HUD, phone, map and loading screens are an original fan tribute to a certain open-world crime game set in Leonida; no game logos, artwork or fonts are used, and this site is not affiliated with its makers. Soundtrack: <a href="https://justice.lnk.to/flowerinahurricane" target="_blank" rel="noopener">“Flower In A Hurricane”</a> by Justice ft. Tame Impala, SZA, King Gizzard &amp; The Lizard Wizard, streamed through the official YouTube embed. All rights belong to their holders; no audio is hosted on this site. Fan-made visuals, not affiliated with the artists or their labels.</p>
+
+      <section class="post" id="post" aria-labelledby="h-post">
+        <h2 id="h-post">★ Post-credits scene ★</h2>
+        <div class="script" id="script">
+          <p class="sl">INT. EVALUATION QUEUE · 3:07 AM</p>
+          <p class="ac">Two model responses glow on a monitor. One of them was written by SEVEN-B. ROHAN reads both, slowly, the way he reads everything.</p>
+          <p class="ch">ROHAN</p>
+          <p class="dl">B. Clearer, and it didn’t invent a PhD for me.</p>
+          <p class="ch">SEVEN-B <span>(O.S., hopeful)</span></p>
+          <p class="dl">…was B me?</p>
+          <p class="ch">ROHAN</p>
+          <p class="dl">No.</p>
+          <p class="ac">Somewhere in the dark, AGENT-A quietly celebrates.</p>
+          <p class="sl tc">SMASH CUT TO BLACK.</p>
+          <p class="ret">ROHAN WILL RETURN<br><span>(as soon as you send that email)</span></p>
+        </div>
+      </section>
+
+      <footer class="fin-foot">© Rohan Sonawane · Built with HTML, CSS, JavaScript, three.js, GSAP and Lenis · <a href="?mode=plain">Plain version</a></footer>
+    </div>
+  </main>
+</body>
+</html>
